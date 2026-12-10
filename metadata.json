@@ -1,0 +1,6 @@
+{
+  "name": "Wells Fargo Online Banking",
+  "description": "Responsive personal online banking portal with account summary, activity search, deposits, withdrawals, and transfers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

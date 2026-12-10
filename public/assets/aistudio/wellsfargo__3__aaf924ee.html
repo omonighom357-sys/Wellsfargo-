@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wells Fargo – Online Banking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#D71E28; --red-h:#B01C24; --gold:#FFCD41; --gold-tint:#FFF7E2;
+  --black:#141414; --text:#3B3331; --muted:#787070; --g400:#B5ADAD;
+  --border:#E2DEDE; --linen:#F9F7F6; --sand:#F4F0ED; --link:#5A469B;
+  --focus:#5174B8; --green:#0A7E3E;
+  --font:"Wells Fargo Sans Regular","Source Sans 3",Arial,Helvetica,sans-serif;
+  --semi:"Wells Fargo Sans SemiBold","Source Sans 3",Arial,sans-serif;
+  --card:0 2px 4px 0 rgba(20,20,20,.15);
+}
+*{box-sizing:border-box}
+html{font-size:17px;line-height:1.294}
+body{margin:0;font-family:var(--font);color:var(--muted);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.hidden{display:none!important}
+.masthead{background:var(--red);height:75px;border-bottom:4px solid var(--gold);display:flex;align-items:center;padding:0 24px;gap:28px}
+.wf-logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.wf-logo .mark{width:34px;height:34px;background:var(--red);border:1.5px solid #fff;border-radius:2px;display:grid;place-items:center;font-family:Georgia,serif;font-size:8px;line-height:1.05;text-align:center;font-weight:700;letter-spacing:.3px}
+.wf-logo .word{font-family:Georgia,serif;font-size:23px;letter-spacing:1.4px;white-space:nowrap}
+.mast-right{margin-left:auto;display:flex;align-items:center;gap:24px;font-size:15px}
+.mast-right a{color:#fff}
+.btn-signon{background:#fff;color:var(--black)!important;font-family:var(--semi);font-weight:600;border:0;border-radius:24px;height:40px;min-width:82px;padding:0 18px;cursor:pointer;font-size:15px}
+.btn-signon:hover{text-decoration:underline}
+.fatnav{background:var(--linen);height:60px;display:flex;align-items:center;gap:26px;padding:0 24px;border-bottom:1px solid var(--border);font-size:15px;overflow-x:auto;white-space:nowrap}
+.fatnav a{color:var(--black)}
+.fatnav a.active{font-family:var(--semi);font-weight:600;border-bottom:4px solid var(--red);padding:19px 0 12px}
+.wf-btn{font-family:var(--semi);font-weight:600;font-size:17px;color:#fff;background:var(--red);border:0;border-radius:24px;min-width:176px;padding:9px 16px;text-align:center;cursor:pointer;display:inline-block}
+.wf-btn:hover{background:var(--red-h);text-decoration:none}
+.wf-btn--sec{background:#fff;color:var(--text);border:1px solid var(--text);min-width:125px}
+.wf-btn--sec:hover{background:var(--linen);color:var(--text)}
+.wf-btn:disabled{background:var(--g400);cursor:not-allowed}
+.wf-btn--sm{min-width:0;font-size:15px;padding:6px 18px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.sand{background:var(--sand)}
+h1{font-size:34px;line-height:1.205;font-weight:400;color:var(--black);margin:0 0 12px}
+h2{font-size:28px;line-height:1.166;font-weight:400;color:var(--black);margin:0 0 12px}
+h3{font-size:22px;font-family:var(--semi);font-weight:600;color:var(--black);margin:0 0 8px}
+.lead{font-size:20px;max-width:760px}
+.goldline{display:block;width:60px;height:2px;background:var(--gold);margin:10px 0 18px}
+.card{background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:var(--card);padding:24px}
+.hero{padding:48px 0 40px;background:linear-gradient(180deg,#fff,var(--sand))}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+label{display:block;font-size:15px;color:var(--muted);margin-bottom:6px}
+input[type=text],input[type=password],input[type=number],input[type=date],select{width:100%;height:46px;border:1px solid var(--muted);border-radius:3px;padding:0 12px;font:inherit;font-size:17px;color:var(--text);background:#fff}
+input::placeholder{color:var(--g400)}
+.field{margin-bottom:18px}
+.err{color:var(--red);font-size:14px;margin-top:6px;display:none}
+.err.show{display:block}
+input.bad{border-color:var(--red);border-width:2px}
+.login-shell{min-height:calc(100vh - 140px);display:grid;grid-template-columns:1.05fr .95fr}
+.login-art{background:linear-gradient(166deg,#01222D -.5%,#017994 59.5%);color:#fff;padding:56px 48px;display:flex;flex-direction:column;justify-content:center}
+.login-art h1{color:#fff;font-weight:300;font-size:42px;line-height:1.19}
+.login-art p{color:#d8ecef;font-size:18px;max-width:420px}
+.login-box{display:flex;align-items:center;justify-content:center;padding:48px 24px}
+.login-card{width:100%;max-width:430px}
+.acct-preview{background:var(--linen);border:1px solid var(--border);border-radius:6px;padding:12px 16px;font-size:15px;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.acct-preview b{color:var(--black)}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.remember{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--text);margin:0}
+.linkrow{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;margin-top:18px}
+.notice{font-size:13px;background:var(--linen);border:1px solid var(--border);padding:10px 12px;border-radius:3px;margin-top:20px;line-height:1.45}
+.appbar{background:var(--red);color:#fff;padding:0 24px;min-height:75px;border-bottom:4px solid var(--gold);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.appbar .who{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:15px}
+.appbar a{color:#fff;text-decoration:underline}
+.avatar{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font-family:var(--semi);font-weight:700}
+.tabs{background:var(--linen);border-bottom:1px solid var(--border);display:flex;gap:30px;padding:0 24px;font-size:15px;overflow-x:auto;white-space:nowrap}
+.tabs button{background:none;border:0;font:inherit;font-size:15px;color:var(--black);padding:18px 0;cursor:pointer;border-bottom:4px solid transparent}
+.tabs button.on{font-family:var(--semi);font-weight:600;border-bottom-color:var(--red)}
+main{padding:32px 0 64px}
+.crumb{font-size:15px;margin-bottom:18px}
+.hero-balance{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.amount{font-size:44px;line-height:1.1;color:var(--black);font-weight:300;letter-spacing:-.5px}
+.sub{font-size:15px;color:var(--muted);margin-top:6px}
+.dots{background:#fff;border:1px solid var(--border);border-radius:50%;width:42px;height:42px;font-size:20px;cursor:pointer;color:var(--text);display:grid;place-items:center}
+.menu{position:relative}
+.dd{position:absolute;right:0;top:48px;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.2);min-width:230px;padding:8px 0;z-index:40}
+.dd button{display:block;width:100%;text-align:left;background:none;border:0;font:inherit;font-size:16px;color:var(--link);padding:11px 18px;cursor:pointer}
+.dd button:hover{background:var(--linen);text-decoration:underline}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.kpi{background:var(--linen);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+.kpi span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.kpi b{display:block;color:var(--black);font-size:19px;font-weight:600;margin-top:4px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:400;padding:10px 12px;border-bottom:2px solid var(--border)}
+td{padding:13px 12px;border-bottom:1px solid var(--border);font-size:16px;color:var(--text);vertical-align:middle}
+tr:hover td{background:var(--linen)}
+.acctname{color:var(--black);font-weight:600}
+.acctnum{font-size:14px;color:var(--muted)}
+.credit{color:var(--green);font-weight:600;white-space:nowrap;text-align:right}
+.debit{color:var(--black);white-space:nowrap;text-align:right}
+.bal{white-space:nowrap;text-align:right;color:var(--muted)}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.pill{display:inline-block;font-size:11px;border:1px solid var(--border);background:var(--linen);border-radius:12px;padding:2px 10px;color:var(--muted)}
+.empty{text-align:center;padding:40px;color:var(--muted)}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:20px;z-index:100}
+.modal{background:#fff;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.25);width:100%;max-width:490px;padding:28px;position:relative;max-height:92vh;overflow:auto}
+.modal .x{position:absolute;right:14px;top:8px;background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:var(--muted)}
+.modal-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:24px;flex-wrap:wrap}
+.summary-box{background:var(--linen);border:1px solid var(--border);border-radius:6px;padding:14px;font-size:15px;margin:16px 0}
+.sumline{display:flex;justify-content:space-between;padding:5px 0;gap:16px}
+.sumline.total{border-top:1px solid var(--border);margin-top:8px;padding-top:10px;color:var(--black);font-weight:600}
+.fee-note{background:var(--gold-tint);border-left:4px solid var(--gold);padding:11px 13px;font-size:14px;color:var(--text);margin:14px 0;line-height:1.45}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(140px);background:var(--black);color:#fff;padding:13px 22px;border-radius:8px;font-size:15px;z-index:200;transition:transform .25s;max-width:520px;text-align:center}
+.toast.on{transform:translateX(-50%) translateY(0)}
+details{border-bottom:1px solid var(--border);padding:16px 0}
+summary{cursor:pointer;font-family:var(--semi);font-weight:600;color:var(--black);font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--red);line-height:1}
+details[open] summary::after{content:"–"}
+details p{font-size:16px;margin:12px 0 0;max-width:860px}
+footer{background:var(--sand);border-top:1px solid var(--border);padding:34px 0;font-size:14px}
+footer .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:22px}
+footer h4{font-size:15px;color:var(--black);margin:0 0 8px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{padding:3px 0}
+.legal{font-size:13px;line-height:1.5}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:inline-block;animation:sp .7s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:900px){.grid3,.kpis,.filters,footer .cols{grid-template-columns:1fr 1fr}.login-shell{grid-template-columns:1fr}.login-art{padding:36px 24px}}
+@media(max-width:620px){.grid3,.kpis,.filters,footer .cols{grid-template-columns:1fr}.mast-right a:not(.btn-signon){display:none}h1,.login-art h1{font-size:30px}.amount{font-size:34px}}
+</style>
+</head>
+<body>
+
+<!-- ========== LANDING ========== -->
+<section id="landing">
+  <header class="masthead">
+    <a href="#" class="wf-logo" onclick="return false">
+      <span class="mark">WELLS<br>FARGO</span>
+      <span class="word">WELLS FARGO</span>
+    </a>
+    <nav class="mast-right">
+      <a href="#" onclick="return false">Customer Service</a>
+      <a href="#" onclick="return false">Locations</a>
+      <button class="btn-signon" onclick="showLogin()">Sign On</button>
+    </nav>
+  </header>
+  <nav class="fatnav">
+    <a href="#" class="active" onclick="return false">Personal</a>
+    <a href="#" onclick="return false">Small Business</a>
+    <a href="#" onclick="return false">Commercial</a>
+    <a href="#" onclick="return false">Wealth &amp; Investment</a>
+    <a href="#" onclick="return false">About Wells Fargo</a>
+  </nav>
+
+  <div class="hero">
+    <div class="wrap">
+      <h1>Banking that works as hard as you do</h1>
+      <span class="goldline"></span>
+      <p class="lead">Checking, savings, credit and lending — all in one place, with 24/7 access to your money and no monthly service fee on Everyday Checking when you meet simple requirements.</p>
+      <p style="margin-top:26px">
+        <button class="wf-btn" onclick="showLogin()">Sign On to Online Banking</button>
+        <a class="wf-btn wf-btn--sec" href="#" onclick="return false" style="margin-left:12px">Open an Account</a>
+      </p>
+      <p class="sub" style="margin-top:22px">Not enrolled? <a href="#" onclick="return false">Enroll in Wells Fargo Online&reg;</a></p>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-top:44px;padding-bottom:44px">
+    <h2>Find what fits your life</h2>
+    <span class="goldline"></span>
+    <div class="grid3" style="margin-top:25px">
+      <div class="card">
+        <h3>Everyday Checking</h3>
+        <p>No monthly service fee when you make 10 debit card purchases or receive $500+ in qualifying direct deposits each month.</p>
+        <a href="#" onclick="return false">Compare checking accounts</a>
+      </div>
+      <div class="card">
+        <h3>Way2Save&reg; Savings</h3>
+        <p>Save automatically with every debit card purchase and watch your balance grow — $25 to open.</p>
+        <a href="#" onclick="return false">See savings options</a>
+      </div>
+      <div class="card">
+        <h3>Active Cash&reg; Card</h3>
+        <p>Earn unlimited 2% cash rewards on purchases, with no annual fee and a $200 cash rewards bonus offer.</p>
+        <a href="#" onclick="return false">View credit cards</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sand" style="padding:44px 0">
+    <div class="wrap">
+      <h2>Common questions</h2>
+      <span class="goldline"></span>
+      <div style="margin-top:18px">
+        <details>
+          <summary>How do I enroll in Wells Fargo Online Banking?</summary>
+          <p>Select "Enroll" and enter your Social Security number or Individual Taxpayer ID, your account or card number, and a few personal details. You'll then create a username and password.</p>
+        </details>
+        <details>
+          <summary>Is there a fee to transfer money between accounts?</summary>
+          <p>Transfers between your own Wells Fargo accounts are free. Outgoing wire transfers and expedited transfers may carry a fee, shown before you confirm.</p>
+        </details>
+        <details>
+          <summary>How quickly are deposits available?</summary>
+          <p>Direct deposits are typically available the morning they post. Mobile check deposits are generally available the next business day, subject to your account history.</p>
+        </details>
+        <details>
+          <summary>What should I do if I forgot my password?</summary>
+          <p>Select "Forgot password?" on the Sign On screen and follow the prompts to verify your identity and reset it.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LOGIN ========== -->
+<section id="login" class="hidden">
+  <header class="masthead">
+    <a href="#" class="wf-logo" onclick="return false">
+      <span class="mark">WELLS<br>FARGO</span>
+      <span class="word">WELLS FARGO</span>
+    </a>
+    <nav class="mast-right"><button class="btn-signon" onclick="backHome()">Home</button></nav>
+  </header>
+  <div class="login-shell">
+    <div class="login-art">
+      <h1>Welcome back to Wells Fargo Online&reg;</h1>
+      <p>Sign on to view balances, pay bills, transfer funds, deposit checks and manage your accounts.</p>
+    </div>
+    <div class="login-box">
+      <div class="login-card">
+        <h2>Sign On</h2>
+        <div class="acct-preview">
+          <span>Everyday Checking&nbsp; <b>&bull;&bull;&bull;&bull;4821</b></span>
+          <span class="pill">Personal</span>
+        </div>
+        <form onsubmit="doLogin(event)" novalidate>
+          <div class="field">
+            <label for="u">Username</label>
+            <input id="u" type="text" autocomplete="username" placeholder="Enter username" autofocus>
+            <div class="err" id="uErr">Please enter your username.</div>
+          </div>
+          <div class="field">
+            <label for="p">Password</label>
+            <input id="p" type="password" autocomplete="current-password" placeholder="Enter password">
+            <div class="err" id="pErr">The username or password you entered is incorrect.</div>
+          </div>
+          <div class="row-between">
+            <label class="remember"><input type="checkbox" id="remember" checked> Remember my username</label>
+            <button type="button" class="wf-btn wf-btn--sm wf-btn--sec" onclick="togglePw()" id="pwBtn">Show</button>
+          </div>
+          <div style="margin-top:20px">
+            <button class="wf-btn" style="width:100%" type="submit">Sign On</button>
+          </div>
+          <div class="linkrow">
+            <a href="#" onclick="return false">Forgot password?</a>
+            <a href="#" onclick="return false">Enroll</a>
+            <a href="#" onclick="return false">Security &amp; privacy</a>
+          </div>
+        </form>
+        <div class="notice">Demo credentials &mdash; username <b>Mark Sylvester</b>, password <b>Sylvester123</b>. This is an unofficial clone; no real money moves.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== APP ========== -->
+<section id="app" class="hidden">
+  <div class="appbar">
+    <a href="#" class="wf-logo" onclick="return false">
+      <span class="mark">WELLS<br>FARGO</span>
+      <span class="word">WELLS FARGO</span>
+    </a>
+    <div class="who">
+      <span id="greet">Good afternoon, Mark</span>
+      <span class="avatar">MS</span>
+      <a href="#" onclick="doLogout();return false">Sign off</a>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="on" id="tabSum" onclick="setTab('sum')">Account Summary</button>
+    <button id="tabAct" onclick="setTab('act')">Account Activity</button>
+    <button onclick="openDeposit()">Deposit</button>
+    <button onclick="openWithdraw()">Withdraw</button>
+    <button onclick="toast('Transfers are not part of this demo.')">Transfer</button>
+    <button onclick="toast('Bill Pay is not part of this demo.')">Bill Pay</button>
+  </div>
+
+  <main class="wrap">
+    <!-- summary -->
+    <div id="viewSum">
+      <p class="crumb"><a href="#" onclick="backHome();return false">Home</a> &nbsp;&rsaquo;&nbsp; Account Summary</p>
+      <div class="hero-balance">
+        <div>
+          <h1 style="font-size:26px">Everyday Checking &bull;&bull;&bull;&bull;4821</h1>
+          <div class="sub">Available balance</div>
+          <div class="amount" id="balanceText">$0.00</div>
+          <div class="sub" id="ledgerText"></div>
+        </div>
+        <div class="menu">
+          <button class="dots" onclick="toggleMenu(event)" aria-label="More options">&#8942;</button>
+          <div class="dd hidden" id="ddMenu">
+            <button onclick="openDeposit();closeMenu()">Deposit</button>
+            <button onclick="openWithdraw();closeMenu()">Withdraw</button>
+            <button onclick="setTab('act');closeMenu()">View activity</button>
+            <button onclick="downloadCsv();closeMenu()">Download statement (CSV)</button>
+            <button onclick="resetDemo();closeMenu()">Reset demo data</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpis" id="kpis"></div>
+
+      <h2 style="margin-top:40px;font-size:24px">Your accounts</h2>
+      <div class="card" style="padding:0;overflow-x:auto">
+        <table>
+          <thead><tr><th>Account</th><th>Type</th><th style="text-align:right">Balance</th><th style="text-align:right">Available</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="acctname">Everyday Checking</div><div class="acctnum">&bull;&bull;&bull;&bull;4821 &nbsp; Routing 121000248</div></td>
+              <td>Checking</td>
+              <td class="bal" id="rowBal">$0.00</td>
+              <td class="bal" id="rowAvail">$0.00</td>
+            </tr>
+            <tr>
+              <td><div class="acctname">Way2Save Savings</div><div class="acctnum">&bull;&bull;&bull;&bull;7714</div></td>
+              <td>Savings</td>
+              <td class="bal">$64,210.08</td>
+              <td class="bal">$64,210.08</td>
+            </tr>
+            <tr>
+              <td><div class="acctname">Active Cash Card</div><div class="acctnum">&bull;&bull;&bull;&bull;3390</div></td>
+              <td>Credit</td>
+              <td class="bal">$2,884.13</td>
+              <td class="bal">$17,115.87</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:24px"><button class="wf-btn" onclick="openDeposit()">Deposit</button>
+        <button class="wf-btn wf-btn--sec" style="margin-left:10px" onclick="openWithdraw()">Withdraw</button></p>
+    </div>
+
+    <!-- activity -->
+    <div id="viewAct" class="hidden">
+      <p class="crumb"><a href="#" onclick="backHome();return false">Home</a> &nbsp;&rsaquo;&nbsp; <a href="#" onclick="setTab('sum');return false">Account Summary</a> &nbsp;&rsaquo;&nbsp; Account Activity</p>
+      <h1 style="font-size:26px">Everyday Checking &bull;&bull;&bull;&bull;4821</h1>
+      <div class="row-between" style="align-items:flex-end;flex-wrap:wrap;margin:8px 0 22px">
+        <div><div class="sub">Available balance</div><div class="amount" id="actBalance">$0.00</div></div>
+        <div><button class="wf-btn wf-btn--sm" onclick="openDeposit()">Deposit</button>
+          <button class="wf-btn wf-btn--sm wf-btn--sec" onclick="openWithdraw()">Withdraw</button></div>
+      </div>
+
+      <div class="filters">
+        <div><label for="fq">Search</label><input id="fq" type="text" placeholder="Description or amount" oninput="renderActivity()"></div>
+        <div><label for="fc">Category</label><select id="fc" onchange="renderActivity()"><option value="">All categories</option></select></div>
+        <div><label for="fd1">From</label><input id="fd1" type="date" value="2024-03-01" onchange="renderActivity()"></div>
+        <div><label for="fd2">To</label><input id="fd2" type="date" onchange="renderActivity()"></div>
+      </div>
+
+      <div class="card" style="padding:0;overflow-x:auto">
+        <table>
+          <thead><tr><th style="width:130px">Date</th><th>Description</th><th>Category</th><th style="text-align:right">Amount</th><th style="text-align:right">Balance</th></tr></thead>
+          <tbody id="txBody"></tbody>
+        </table>
+      </div>
+      <div id="txEmpty" class="empty hidden">No transactions match your filters.</div>
+      <p style="margin-top:20px"><button class="wf-btn wf-btn--sec wf-btn--sm" onclick="downloadCsv()">Download (CSV)</button></p>
+    </div>
+  </main>
+</section>
+
+<!-- ========== MODALS ========== -->
+<div id="depositModal" class="scrim hidden">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="depTitle">
+    <button class="x" onclick="closeModals()" aria-label="Close">&times;</button>
+    <div id="depForm">
+      <h2 id="depTitle" style="font-size:24px">Deposit funds</h2>
+      <p class="sub" style="margin-bottom:18px">Into Everyday Checking &bull;&bull;&bull;&bull;4821</p>
+      <div class="field">
+        <label for="depAmt">Amount (USD)</label>
+        <input id="depAmt" type="number" min="0.01" step="0.01" placeholder="0.00">
+        <div class="err" id="depErr">Enter an amount greater than $0.</div>
+      </div>
+      <div class="field">
+        <label for="depSrc">Deposit to</label>
+        <select id="depSrc">
+          <option>Everyday Checking &bull;&bull;&bull;&bull;4821</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="depMethod">Method</label>
+        <select id="depMethod">
+          <option>Mobile check deposit</option>
+          <option>External transfer (ACH)</option>
+          <option>Cash at branch</option>
+          <option>Incoming wire</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="wf-btn wf-btn--sec" onclick="closeModals()">Cancel</button>
+        <button class="wf-btn" onclick="reviewDeposit()">Continue</button>
+      </div>
+    </div>
+    <div id="depReview" class="hidden">
+      <h2 style="font-size:24px">Review your deposit</h2>
+      <div class="summary-box" id="depSummary"></div>
+      <div class="modal-actions">
+        <button class="wf-btn wf-btn--sec" onclick="backToDepForm()">Back</button>
+        <button class="wf-btn" id="depConfirm" onclick="confirmDeposit()">Deposit</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="wdModal" class="scrim hidden">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="wdTitle">
+    <button class="x" onclick="closeModals()" aria-label="Close">&times;</button>
+    <div id="wdForm">
+      <h2 id="wdTitle" style="font-size:24px">Withdraw funds</h2>
+      <p class="sub" style="margin-bottom:18px">From Everyday Checking &bull;&bull;&bull;&bull;4821</p>
+      <div class="fee-note" id="feeNote"></div>
+      <div class="field">
+        <label for="wdAmt">Amount (USD)</label>
+        <input id="wdAmt" type="number" min="0.01" step="0.01" placeholder="0.00">
+        <div class="err" id="wdErr"></div>
+      </div>
+      <div class="field">
+        <label for="wdDest">Withdraw to</label>
+        <select id="wdDest">
+          <option>External bank account &bull;&bull;&bull;&bull;2287</option>
+          <option>Cash at branch</option>
+          <option>Outgoing wire</option>
+          <option>Debit card &bull;&bull;&bull;&bull;3390</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="wf-btn wf-btn--sec" onclick="closeModals()">Cancel</button>
+        <button class="wf-btn" onclick="reviewWithdraw()">Continue</button>
+      </div>
+    </div>
+    <div id="wdReview" class="hidden">
+      <h2 style="font-size:24px">Review your withdrawal</h2>
+      <div class="summary-box" id="wdSummary"></div>
+      <div class="modal-actions">
+        <button class="wf-btn wf-btn--sec" onclick="backToWdForm()">Back</button>
+        <button class="wf-btn" id="wdConfirm" onclick="confirmWithdraw()">Withdraw</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="doneModal" class="scrim hidden">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="x" onclick="closeModals()" aria-label="Close">&times;</button>
+    <h2 style="font-size:24px" id="doneTitle">Done</h2>
+    <div class="summary-box" id="doneBody"></div>
+    <div class="modal-actions"><button class="wf-btn" onclick="closeModals()">Done</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Accounts</h4><ul><li><a href="#" onclick="return false">Checking</a></li><li><a href="#" onclick="return false">Savings</a></li><li><a href="#" onclick="return false">Credit cards</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="#" onclick="return false">Online banking</a></li><li><a href="#" onclick="return false">Bill pay</a></li><li><a href="#" onclick="return false">Mobile app</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#" onclick="return false">Customer service</a></li><li><a href="#" onclick="return false">Routing numbers</a></li><li><a href="#" onclick="return false">Report fraud</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="#" onclick="return false">Company</a></li><li><a href="#" onclick="return false">Careers</a></li><li><a href="#" onclick="return false">Newsroom</a></li></ul></div>
+    </div>
+    <p class="legal">Unofficial demo recreation of wells fargo.com &mdash; not affiliated with Wells Fargo &amp; Company. Member FDIC. Equal Housing Lender.</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const USERNAME = "mark sylvester";
+const PASSWORD = "Sylvester123";
+const OPENING_BALANCE = 850000;
+const FEE_RATE = 0.01;                     // 1% of the initial balance
+const FEE = +(OPENING_BALANCE * FEE_RATE).toFixed(2);   // $8,500.00
+const FK = "wf_demo_v1";
+
+const money = n => n.toLocaleString("en-US",{style:"currency",currency:"USD"});
+const shortDate = d => new Date(d + "T12:00:00").toLocaleDateString("en-US",{month:"short",day:"2-digit",year:"numeric"});
+
+const SEED = [
+ ["2026-12-09","POS PURCHASE - WHOLE FOODS MKT #10293","Groceries",-186.42],
+ ["2026-12-05","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2026-12-03","RECURRING PAYMENT - CASCADE MORTGAGE CO","Housing",-4285],
+ ["2026-11-28","POS PURCHASE - ASHWORTH & VALE JEWELERS","Shopping",-6820],
+ ["2026-11-20","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2026-11-18","WIRE TRANSFER OUT - KESTREL CAPITAL LLC","Transfer",-42000],
+ ["2026-11-06","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2026-10-30","POS PURCHASE - HARBORLINE TRAVEL","Travel",-9840.55],
+ ["2026-10-23","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2026-10-14","ONLINE TRANSFER TO SAVINGS - ACCT 7714","Transfer",-25000],
+ ["2026-10-09","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2026-10-02","RECURRING PAYMENT - CASCADE MORTGAGE CO","Housing",-4285],
+ ["2026-09-26","POS PURCHASE - NORTHGATE HARDWARE","Home",-1240.18],
+ ["2026-09-22","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2026-09-15","CHECK #1042 CLEARED","Checks",-15600],
+ ["2026-09-08","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2026-09-02","RECURRING PAYMENT - CASCADE MORTGAGE CO","Housing",-4285],
+ ["2026-08-27","POS PURCHASE - SIERRA OUTFITTERS","Shopping",-3120.90],
+ ["2026-08-21","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2026-08-12","WIRE TRANSFER OUT - VANTAGE ESCROW SERVICES","Transfer",-38500],
+ ["2026-08-07","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2026-08-03","RECURRING PAYMENT - CASCADE MORTGAGE CO","Housing",-4285],
+ ["2026-07-30","POS PURCHASE - COASTAL DENTAL GROUP","Health",-2480],
+ ["2026-07-24","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2026-07-17","ONLINE TRANSFER TO SAVINGS - ACCT 7714","Transfer",-25000],
+ ["2026-07-10","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2026-07-02","RECURRING PAYMENT - CASCADE MORTGAGE CO","Housing",-4285],
+ ["2026-06-26","POS PURCHASE - ORCHARD & PINE FURNISHINGS","Home",-7495.30],
+ ["2026-06-19","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2026-06-15","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES BONUS","Income",45000],
+ ["2026-06-09","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2026-06-02","RECURRING PAYMENT - CASCADE MORTGAGE CO","Housing",-4285],
+ ["2026-05-28","POS PURCHASE - LUMEN ELECTRIC UTILITIES","Utilities",-412.66],
+ ["2026-05-22","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2026-05-13","WIRE TRANSFER OUT - BROOKHAVEN TITLE CO","Transfer",-52000],
+ ["2026-05-08","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2026-05-04","RECURRING PAYMENT - CASCADE MORTGAGE CO","Housing",-4285],
+ ["2026-04-24","POS PURCHASE - MERIDIAN MEDICAL ASSOC","Health",-1875.45],
+ ["2026-04-17","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2026-04-10","DIRECT DEPOSIT - IRS TREASURY TAX REFUND","Income",18420],
+ ["2026-04-02","RECURRING PAYMENT - CASCADE MORTGAGE CO","Housing",-4285],
+ ["2026-03-27","POS PURCHASE - HARBORLINE TRAVEL","Travel",-6280],
+ ["2026-03-20","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2026-03-06","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2026-03-02","RECURRING PAYMENT - CASCADE MORTGAGE CO","Housing",-4285],
+ ["2025-12-19","POS PURCHASE - ASHWORTH & VALE JEWELERS","Shopping",-9450],
+ ["2025-12-12","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2025-12-05","ONLINE TRANSFER TO SAVINGS - ACCT 7714","Transfer",-30000],
+ ["2025-11-21","WIRE TRANSFER OUT - KESTREL CAPITAL LLC","Transfer",-38000],
+ ["2025-11-14","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2025-10-17","POS PURCHASE - ALPINE MOTORWORKS","Auto",-14250],
+ ["2025-10-03","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2025-08-22","POS PURCHASE - ORCHARD & PINE FURNISHINGS","Home",-5890],
+ ["2025-08-08","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2025-06-20","WIRE TRANSFER OUT - VANTAGE ESCROW SERVICES","Transfer",-47500],
+ ["2025-06-06","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2025-04-18","POS PURCHASE - HARBORLINE TRAVEL","Travel",-7420.75],
+ ["2025-04-04","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2025-02-14","ONLINE TRANSFER TO SAVINGS - ACCT 7714","Transfer",-20000],
+ ["2025-02-07","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2024-12-13","POS PURCHASE - ASHWORTH & VALE JEWELERS","Shopping",-8250],
+ ["2024-12-06","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2024-10-18","WIRE TRANSFER OUT - KESTREL CAPITAL LLC","Transfer",-35000],
+ ["2024-10-04","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2024-08-16","POS PURCHASE - ALPINE MOTORWORKS","Auto",-9800],
+ ["2024-08-02","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2024-06-21","ONLINE TRANSFER TO SAVINGS - ACCT 7714","Transfer",-22500],
+ ["2024-06-07","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2024-04-19","POS PURCHASE - ORCHARD & PINE FURNISHINGS","Home",-4850],
+ ["2024-04-05","DIRECT DEPOSIT - MERIDIAN TECHNOLOGIES PAYROLL","Income",22450],
+ ["2024-03-15","ACCOUNT OPENED - INITIAL DEPOSIT","Deposit",180000],
+ ["2024-03-15","POS PURCHASE - HARBORLINE TRAVEL","Travel",-3650]
+];
+
+let state = load() || { balance: OPENING_BALANCE, tx: SEED.map(t => ({d:t[0],desc:t[1],cat:t[2],amt:t[3]})) };
+
+function load(){
+  try{
+    const raw = localStorage.getItem(FK);
+    if(!raw) return null;
+    const s = JSON.parse(raw);
+    if(typeof s.balance !== "number" || !Array.isArray(s.tx)) return null;
+    return s;
+  }catch(e){ return null; }
+}
+function save(){
+  try{ localStorage.setItem(FK, JSON.stringify(state)); }catch(e){}
+}
+
+/* ---------- navigation ---------- */
+function showLogin(){
+  document.getElementById("landing").classList.add("hidden");
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  window.scrollTo(0,0);
+  setTimeout(()=>document.getElementById("u").focus(),60);
+}
+function backHome(){
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("landing").classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+function togglePw(){
+  const p = document.getElementById("p"), b = document.getElementById("pwBtn");
+  const show = p.type === "password";
+  p.type = show ? "text" : "password";
+  b.textContent = show ? "Hide" : "Show";
+}
+function doLogin(e){
+  e.preventDefault();
+  const u = document.getElementById("u"), p = document.getElementById("p");
+  const uErr = document.getElementById("uErr"), pErr = document.getElementById("pErr");
+  uErr.classList.remove("show"); pErr.classList.remove("show");
+  u.classList.remove("bad"); p.classList.remove("bad");
+  if(!u.value.trim()){ uErr.textContent = "Please enter your username."; uErr.classList.add("show"); u.classList.add("bad"); return; }
+  if(u.value.trim().toLowerCase() !== USERNAME || p.value !== PASSWORD){
+    pErr.textContent = "The username or password you entered is incorrect. Try Mark Sylvester / Sylvester123.";
+    pErr.classList.add("show"); u.classList.add("bad"); p.classList.add("bad"); return;
+  }
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("landing").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  setTab("sum");
+  render();
+  toast("Signed on as Mark Sylvester");
+  window.scrollTo(0,0);
+}
+function doLogout(){
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("landing").classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+function setTab(which){
+  document.getElementById("viewSum").classList.toggle("hidden", which !== "sum");
+  document.getElementById("viewAct").classList.toggle("hidden", which !== "act");
+  document.getElementById("tabSum").classList.toggle("on", which === "sum");
+  document.getElementById("tabAct").classList.toggle("on", which === "act");
+  if(which === "act") renderActivity();
+}
+function toggleMenu(e){ e.stopPropagation(); document.getElementById("ddMenu").classList.toggle("hidden"); }
+function closeMenu(){ document.getElementById("ddMenu").classList.add("hidden"); }
+document.addEventListener("click", () => closeMenu());
+
+/* ---------- rendering ---------- */
+function render(){
+  const b = state.balance;
+  document.getElementById("balanceText").textContent = money(b);
+  document.getElementById("rowBal").textContent = money(b);
+  document.getElementById("rowAvail").textContent = money(b);
+  document.getElementById("actBalance").textContent = money(b);
+  document.getElementById("ledgerText").textContent = "Ledger balance " + money(b) + " \u00b7 as of " + new Date().toLocaleString();
+
+  const now = new Date(), m = now.getMonth(), y = now.getFullYear();
+  let inSum = 0, outSum = 0;
+  state.tx.forEach(t => {
+    const d = new Date(t.d + "T12:00:00");
+    if(d.getMonth() === m && d.getFullYear() === y){
+      if(t.amt > 0) inSum += t.amt; else outSum += Math.abs(t.amt);
+    }
+  });
+  document.getElementById("kpis").innerHTML =
+    '<div class="kpi"><span>Available</span><b>' + money(b) + '</b></div>' +
+    '<div class="kpi"><span>Pending</span><b>$0.00</b></div>' +
+    '<div class="kpi"><span>Deposits this month</span><b>' + money(inSum) + '</b></div>' +
+    '<div class="kpi"><span>Withdrawals this month</span><b>' + money(outSum) + '</b></div>';
+}
+
+function balances(){
+  // walking newest -> oldest, the newest row leaves the current balance
+  const out = new Array(state.tx.length);
+  let run = state.balance;
+  for(let i = 0; i < state.tx.length; i++){ out[i] = run; run -= state.tx[i].amt; }
+  return out;
+}
+function fillCategories(){
+  const sel = document.getElementById("fc");
+  const cats = [...new Set(state.tx.map(t => t.cat))].sort();
+  sel.innerHTML = '<option value="">All categories</option>' + cats.map(c => '<option>' + c + '</option>').join("");
+}
+function renderActivity(){
+  const q = document.getElementById("fq").value.trim().toLowerCase();
+  const cat = document.getElementById("fc").value;
+  const d1 = document.getElementById("fd1").value, d2 = document.getElementById("fd2").value;
+  const bals = balances();
+  const rows = [];
+  state.tx.forEach((t, i) => {
+    if(cat && t.cat !== cat) return;
+    if(d1 && t.d < d1) return;
+    if(d2 && t.d > d2) return;
+    if(q && !(t.desc.toLowerCase().includes(q) || String(Math.abs(t.amt)).includes(q))) return;
+    rows.push({ t, bal: bals[i] });
+  });
+  const body = document.getElementById("txBody");
+  body.innerHTML = rows.map(r => {
+    const cls = r.t.amt > 0 ? "credit" : "debit";
+    const sign = r.t.amt > 0 ? "+" : "-";
+    return '<tr><td>' + shortDate(r.t.d) + '</td><td>' + esc(r.t.desc) + '</td><td><span class="pill">' +
+      esc(r.t.cat) + '</span></td><td class="' + cls + '">' + sign + money(Math.abs(r.t.amt)) +
+      '</td><td class="bal">' + money(r.bal) + '</td></tr>';
+  }).join("");
+  document.getElementById("txEmpty").classList.toggle("hidden", rows.length > 0);
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c])); }
+
+/* ---------- toast ---------- */
+let toastTimer;
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("on"), 3200);
+}
+
+/* ---------- modals ---------- */
+function closeModals(){
+  ["depositModal","wdModal","doneModal"].forEach(id => document.getElementById(id).classList.add("hidden"));
+  ["depForm","depReview","wdForm","wdReview"].forEach(id => document.getElementById(id).classList.remove("hidden"));
+  const da = document.getElementById("depAmt"), wa = document.getElementById("wdAmt");
+  if(da) da.value = "";
+  if(wa) wa.value = "";
+}
+function openDeposit(){
+  closeModals();
+  document.getElementById("depositModal").classList.remove("hidden");
+  document.getElementById("depErr").classList.remove("show");
+  setTimeout(() => document.getElementById("depAmt").focus(), 60);
+}
+function openWithdraw(){
+  closeModals();
+  document.getElementById("feeNote").innerHTML =
+    "A <b>Tax and service charge</b> of 1% of the opening balance (" + money(FEE) +
+    ") applies to every withdrawal and is debited from your account in addition to the amount withdrawn.";
+  document.getElementById("wdModal").classList.remove("hidden");
+  document.getElementById("wdErr").classList.remove("show");
+  setTimeout(() => document.getElementById("wdAmt").focus(), 60);
+}
+function backToDepForm(){ document.getElementById("depReview").classList.add("hidden"); document.getElementById("depForm").classList.remove("hidden"); }
+function backToWdForm(){ document.getElementById("wdReview").classList.add("hidden"); document.getElementById("wdForm").classList.remove("hidden"); }
+
+let pending = null;
+
+function reviewDeposit(){
+  const amt = parseFloat(document.getElementById("depAmt").value);
+  const err = document.getElementById("depErr");
+  if(!amt || amt <= 0){ err.textContent = "Enter an amount greater than $0."; err.classList.add("show"); return; }
+  err.classList.remove("show");
+  pending = { type:"dep", amt: +amt.toFixed(2), method: document.getElementById("depMethod").value };
+  document.getElementById("depSummary").innerHTML =
+    line("To", "Everyday Checking \u20224821") +
+    line("Method", esc(pending.method)) +
+    line("Fee", "$0.00") +
+    total("Total deposit", money(pending.amt));
+  document.getElementById("depForm").classList.add("hidden");
+  document.getElementById("depReview").classList.remove("hidden");
+}
+function reviewWithdraw(){
+  const amt = parseFloat(document.getElementById("wdAmt").value);
+  const err = document.getElementById("wdErr");
+  if(!amt || amt <= 0){ err.textContent = "Enter an amount greater than $0."; err.classList.add("show"); return; }
+  if(+(amt + FEE).toFixed(2) > state.balance){
+    err.textContent = "Amount plus the " + money(FEE) + " Tax and service charge exceeds your available balance of " + money(state.balance) + ".";
+    err.classList.add("show"); return;
+  }
+  err.classList.remove("show");
+  pending = { type:"wd", amt: +amt.toFixed(2), dest: document.getElementById("wdDest").value };
+  document.getElementById("wdSummary").innerHTML =
+    line("From", "Everyday Checking \u20224821") +
+    line("To", esc(pending.dest)) +
+    line("Amount", money(pending.amt)) +
+    line("Tax and service charge (1%)", money(FEE)) +
+    total("Total debited", money(pending.amt + FEE));
+  document.getElementById("wdForm").classList.add("hidden");
+  document.getElementById("wdReview").classList.remove("hidden");
+}
+function line(k, v){ return '<div class="sumline"><span>' + k + '</span><span>' + v + '</span></div>'; }
+function total(k, v){ return '<div class="sumline total"><span>' + k + '</span><span>' + v + '</span></div>'; }
+
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+
+function confirmDeposit(){
+  const btn = document.getElementById("depConfirm");
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>Processing';
+  setTimeout(() => {
+    state.tx.unshift({ d: todayStr(), desc: "DEPOSIT - " + pending.method.toUpperCase(), cat: "Deposit", amt: pending.amt });
+    state.balance = +(state.balance + pending.amt).toFixed(2);
+    save();
+    btn.disabled = false; btn.textContent = "Deposit";
+    closeModals();
+    render(); renderActivity(); fillCategories();
+    showDone("Deposit complete",
+      line("Amount", money(pending.amt)) +
+      line("Method", esc(pending.method)) +
+      total("New available balance", money(state.balance)) +
+      '<p style="margin-top:12px;font-size:14px">Funds are available for withdrawal immediately in this demo.</p>');
+  }, 700);
+}
+function confirmWithdraw(){
+  const btn = document.getElementById("wdConfirm");
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>Processing';
+  setTimeout(() => {
+    state.tx.unshift({ d: todayStr(), desc: "WITHDRAWAL - " + pending.dest.toUpperCase(), cat: "Withdrawal", amt: -pending.amt });
+    state.tx.unshift({ d: todayStr(), desc: "TAX AND SERVICE CHARGE - WITHDRAWAL FEE (1%)", cat: "Fee", amt: -FEE });
+    state.balance = +(state.balance - pending.amt - FEE).toFixed(2);
+    save();
+    btn.disabled = false; btn.textContent = "Withdraw";
+    closeModals();
+    render(); renderActivity(); fillCategories();
+    showDone("Withdrawal complete",
+      line("Amount withdrawn", money(pending.amt)) +
+      line("Tax and service charge", money(FEE)) +
+      total("Total debited", money(pending.amt + FEE)) +
+      '<p style="margin-top:12px;font-size:14px">Remaining available balance: <b>' + money(state.balance) + '</b>. The fee is also posted to your activity list.</p>');
+  }, 700);
+}
+function showDone(title, html){
+  document.getElementById("doneTitle").textContent = title;
+  document.getElementById("doneBody").innerHTML = html;
+  document.getElementById("doneModal").classList.remove("hidden");
+  render(); renderActivity();
+}
+
+/* ---------- statement ---------- */
+function downloadCsv(){
+  const bals = balances();
+  const rows = [["Date","Description","Category","Amount","Balance"]];
+  state.tx.forEach((t, i) => rows.push([t.d, t.desc, t.cat, t.amt.toFixed(2), bals[i].toFixed(2)]));
+  const csv = rows.map(r => r.map(c => '"' + String(c).replace(/"/g,'""') + '"').join(",")).join("\r\n");
+  const url = URL.createObjectURL(new Blob([csv], { type:"text/csv" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = "wellsfargo-everyday-checking-4821.csv";
+  a.click(); URL.revokeObjectURL(url);
+  toast("Statement downloaded");
+}
+function resetDemo(){
+  if(!confirm("Reset the demo to the original $850,000 balance and transaction history?")) return;
+  localStorage.removeItem(FK);
+  state = { balance: OPENING_BALANCE, tx: SEED.map(t => ({ d:t[0], desc:t[1], cat:t[2], amt:t[3] })) };
+  render(); renderActivity(); fillCategories();
+  toast("Demo data reset");
+}
+
+/* ---------- init ---------- */
+(function init(){
+  if(state.tx.length && !document.getElementById("fc").children.length) fillCategories();
+  else fillCategories();
+  render();
+  renderActivity();
+  const h = new Date().getHours();
+  document.getElementById("greet").textContent =
+    (h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening") + ", Mark";
+  if(sessionStorage.getItem("wf_signed_in") === "1"){
+    document.getElementById("landing").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+    render();
+  }
+  const u = document.getElementById("u");
+  if(localStorage.getItem("wf_remember")) u.value = localStorage.getItem("wf_remember");
+})();
+
+const _orig = doLogin;
+doLogin = function(e){
+  _orig(e);
+  if(!document.getElementById("app").classList.contains("hidden")){
+    sessionStorage.setItem("wf_signed_in","1");
+    if(document.getElementById("remember").checked) localStorage.setItem("wf_remember","Mark Sylvester");
+    else localStorage.removeItem("wf_remember");
+  }
+};
+const _out = doLogout;
+doLogout = function(){
+  sessionStorage.removeItem("wf_signed_in");
+  _out();
+};
+</script>
+</body>
+</html>
