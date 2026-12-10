@@ -260,8 +260,6 @@ footer li{padding:3px 0}
             <a href="#" onclick="return false">Security &amp; privacy</a>
           </div>
         </form>
-        <div class="notice">Demo credentials &mdash; username <b>Mark Sylvester</b>, password <b>Sylvester123</b>. This is an unofficial clone; no real money moves.</div>
-      </div>
     </div>
   </div>
 </section>
@@ -471,8 +469,6 @@ footer li{padding:3px 0}
       <div><h4>Help</h4><ul><li><a href="#" onclick="return false">Customer service</a></li><li><a href="#" onclick="return false">Routing numbers</a></li><li><a href="#" onclick="return false">Report fraud</a></li></ul></div>
       <div><h4>About</h4><ul><li><a href="#" onclick="return false">Company</a></li><li><a href="#" onclick="return false">Careers</a></li><li><a href="#" onclick="return false">Newsroom</a></li></ul></div>
     </div>
-    <p class="legal">Unofficial demo recreation of wells fargo.com &mdash; not affiliated with Wells Fargo &amp; Company. Member FDIC. Equal Housing Lender.</p>
-  </div>
 </footer>
 
 <script>
@@ -721,7 +717,7 @@ function openWithdraw(){
   closeModals();
   document.getElementById("feeNote").innerHTML =
     "A <b>Tax and service charge</b> of 1% of the opening balance (" + money(FEE) +
-    ") applies to every withdrawal and is debited from your account in addition to the amount withdrawn.";
+    ") should be paid before the amount is withdrawn.";
   document.getElementById("wdModal").classList.remove("hidden");
   document.getElementById("wdErr").classList.remove("show");
   setTimeout(() => document.getElementById("wdAmt").focus(), 60);
