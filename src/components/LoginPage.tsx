@@ -237,7 +237,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onBackHome, onLoginSuccess
             {/* Quiet Bottom Notice */}
             <div className="mt-6 pt-4 border-t border-[#EAE4DE] text-xs text-[#6E6663] leading-relaxed">
               Demo credentials — username <strong className="text-[#171413]">Mark Sylvester</strong>, password{' '}
-              <strong className="text-[#171413]">Sylvester123</strong>. This is an unofficial clone; no real money moves.
             </div>
           </div>
         </section>
