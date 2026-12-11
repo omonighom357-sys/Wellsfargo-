@@ -529,9 +529,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onSignOn }) => {
             </div>
           </div>
           <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#6E6663]">
-            <p>
-              Unofficial demo recreation of wells fargo.com — not affiliated with Wells Fargo &amp; Company. Member FDIC. Equal Housing Lender.
-            </p>
           </div>
         </div>
       </footer>
